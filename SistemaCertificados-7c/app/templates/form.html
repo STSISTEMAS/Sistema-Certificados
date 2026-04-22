@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Generar certificado</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 20px;
+      }
+
+      h1 {
+        margin-bottom: 20px;
+      }
+
+      form {
+        display: grid;
+        gap: 14px;
+      }
+
+      label {
+        font-weight: bold;
+        margin-bottom: 4px;
+        display: block;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        padding: 10px;
+        font-size: 14px;
+        box-sizing: border-box;
+      }
+
+      textarea {
+        min-height: 120px;
+        resize: vertical;
+      }
+
+      button {
+        padding: 12px 18px;
+        font-size: 15px;
+        cursor: pointer;
+        width: fit-content;
+      }
+
+      .result {
+        margin-top: 30px;
+        padding: 16px;
+        border: 1px solid #ccc;
+        background: #f7f7f7;
+      }
+
+      .error {
+        color: red;
+        font-weight: bold;
+      }
+
+      .success {
+        color: green;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Generador de Certificados</h1>
+
+    <form method="post" action="/generate">
+      <div>
+        <label for="student_name">Nombres y apellidos</label>
+        <input type="text" id="student_name" name="student_name" required />
+      </div>
+
+      <div>
+        <label for="dni">DNI</label>
+        <input type="text" id="dni" name="dni" required />
+      </div>
+
+      <div>
+        <label for="academic_hours">Horas académicas</label>
+        <input
+          type="text"
+          id="academic_hours"
+          name="academic_hours"
+          placeholder="24 horas académicas"
+          required
+        />
+      </div>
+
+      <div>
+        <label for="issue_date">Fecha de emisión</label>
+        <input
+          type="text"
+          id="issue_date"
+          name="issue_date"
+          placeholder="Lima, 28 de marzo del 2026."
+          required
+        />
+      </div>
+
+      <div>
+        <label for="description_text">Texto descriptivo</label>
+        <textarea
+          id="description_text"
+          name="description_text"
+          required
+        ></textarea>
+      </div>
+
+      <div>
+        <label for="registry_number">Número de registro</label>
+        <input
+          type="text"
+          id="registry_number"
+          name="registry_number"
+          placeholder="cert-2026-00001"
+          required
+        />
+      </div>
+
+      <button type="submit">Generar certificado</button>
+    </form>
+
+    {% if error %}
+    <div class="result error">Error: {{ error }}</div>
+    {% endif %} {% if success %}
+    <div class="result">
+      <div class="success">Certificado generado correctamente</div>
+      <p><strong>Número de registro:</strong> {{ registry_number }}</p>
+      <p>
+        <strong>URL pública:</strong>
+        <a href="{{ public_url }}" target="_blank">{{ public_url }}</a>
+      </p>
+      <p>
+        <strong>Descargar PDF:</strong>
+        <a href="{{ download_url }}" target="_blank"
+          >Abrir / Descargar certificado</a
+        >
+      </p>
+    </div>
+    {% endif %}
+  </body>
+</html>
